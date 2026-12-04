@@ -183,7 +183,10 @@ class DigitalizationRequestNkp extends Email
         $citation = $requestData['citation'] ?? '';
 
         try {
-            $emailMessage = $this->viewRenderer->render('Email/digitalization-confirmation-nkp.phtml', ['citation' => $citation]);
+            $emailMessage = $this->viewRenderer->render(
+                'Email/digitalization-confirmation-nkp.phtml',
+                ['citation' => $citation]
+            );
             $this->debug('Email template successfully generated');
         } catch (\Throwable $e) {
             $this->logError('Chyba při renderování šablony e-mailu: ' . $e->getMessage(), ['exception' => $e]);

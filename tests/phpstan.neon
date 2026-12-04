@@ -1,5 +1,5 @@
 parameters:
-    phpVersion: 80100
+    phpVersion: 80400
     scanDirectories:
         - /var/www/knihovny-cz/module
     paths:
