@@ -77,7 +77,7 @@ class GenerateSiglaTranslationsCommandTest extends TestCase
         bool $stripDiacritics,
         bool $expected
     ): void {
-        $command = (new \ReflectionClass(GenerateSiglaTranslationsCommand::class))->newInstanceWithoutConstructor();
+        $command = new \ReflectionClass(GenerateSiglaTranslationsCommand::class)->newInstanceWithoutConstructor();
         $result = $this->callMethod(
             $command,
             'townInTitle',
