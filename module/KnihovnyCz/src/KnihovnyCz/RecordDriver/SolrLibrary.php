@@ -350,6 +350,9 @@ class SolrLibrary extends \KnihovnyCz\RecordDriver\SolrMarc
         $institutionsMappings = ($institution !== '')
             ? $this->facetsConfig->InstitutionsMappings->toArray() : [];
         $filterValue = $institutionsMappings[$institution] ?? null;
+        // Institution with sublibraries is mapped to an array, the least
+        // specific value (covering all sublibraries) is the first one
+        $filterValue = is_array($filterValue) ? reset($filterValue) : $filterValue;
         if ($filterValue == null) {
             return null;
         }
