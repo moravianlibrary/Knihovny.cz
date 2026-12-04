@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<item_loans total_record_count="1">
+  <item_loan>
+    <loan_id>4033517470009902</loan_id>
+    <circ_desk desc="Self check - výpůjčky"
+               link="https://api-eu.hosted.exlibrisgroup.com/almaws/v1/conf/libraries/STK/circ-desks/SC_CHECKOUT">
+      SC_CHECKOUT
+    </circ_desk>
+    <return_circ_desk/>
+    <library desc="Fond NTK">STK</library>
+    <user_id>123456</user_id>
+    <item_barcode>2660776809</item_barcode>
+    <due_date>2026-12-03T22:59:00.612Z</due_date>
+    <loan_status>Active</loan_status>
+    <loan_date>2026-11-05T10:31:51.611Z</loan_date>
+    <returned_by></returned_by>
+    <process_status>NORMAL</process_status>
+    <mms_id>990018736900109902</mms_id>
+    <holding_id>22144157210009902</holding_id>
+    <item_id>23181090130009902</item_id>
+    <title>Zero to one : notes on startups, or, how to build the future / Peter Thiel with Blake Masters</title>
+    <author>Thiel, Peter,</author>
+    <publication_year>2015</publication_year>
+    <location_code name="Volný výběr">001</location_code>
+    <item_policy description="Volný výběr, k vypůjčení">04</item_policy>
+    <call_number>6A164</call_number>
+    <request_id link="https://api-eu.hosted.exlibrisgroup.com/almaws/v1/users/123456/requests/3970095380009902">
+      3970095380009902
+    </request_id>
+    <renewable>true</renewable>
+    <last_renew_status desc=""/>
+  </item_loan>
+</item_loans>

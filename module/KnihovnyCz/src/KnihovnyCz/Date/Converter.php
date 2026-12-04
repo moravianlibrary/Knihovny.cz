@@ -39,6 +39,24 @@ class Converter extends \VuFind\Date\Converter
     }
 
     /**
+     * Public method for conversion of an admin defined date string
+     * to a PHP DateTime
+     *
+     * @param string $displayDateAndTime The display formatted date string
+     *
+     * @throws DateException
+     * @return DateTime|false     Parsed date
+     */
+    public function parseDisplayDateAndTime(string $displayDateAndTime)
+    {
+        return DateTime::createFromFormat(
+            $this->getDisplayDateFormat() . ' ' . $this->getDisplayTimeFormat(),
+            $displayDateAndTime,
+            $this->timezone
+        );
+    }
+
+    /**
      * Get display date
      *
      * @param DateTime    $date   date
@@ -62,6 +80,16 @@ class Converter extends \VuFind\Date\Converter
     public function getDisplayDateFormat()
     {
         return $this->displayDateFormat;
+    }
+
+    /**
+     * Return display time format
+     *
+     * @return string
+     */
+    public function getDisplayTimeFormat()
+    {
+        return $this->displayTimeFormat;
     }
 
     /**

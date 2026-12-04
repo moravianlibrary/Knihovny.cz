@@ -286,14 +286,36 @@ class SolrMarc extends SolrDefault
     }
 
     /**
-     * Is record from library with Aleph ILS?
+     * Check for ILS driver class
+     *
+     * @param string $class Base class of a driver like \VuFind\ILS\Driver\Aleph
+     *
+     * @return bool
+     * @throws \Exception
+     */
+    protected function isDriverClass(string $class): bool
+    {
+        return $this->hasILS() && is_a($this->ils->getDriverName($this->getUniqueID()), $class, true);
+    }
+
+    /**
+     * Is record from the library with Aleph ILS?
      *
      * @return bool
      */
     protected function isAleph(): bool
     {
-        return $this->hasILS()
-            && is_subclass_of($this->ils->getDriverName($this->getUniqueID()), '\VuFind\ILS\Driver\Aleph');
+        return $this->isDriverClass(\VuFind\ILS\Driver\Aleph::class);
+    }
+
+    /**
+     * Is record from the library with Alma ILS?
+     *
+     * @return bool
+     */
+    protected function isAlma(): bool
+    {
+        return $this->isDriverClass(\VuFind\ILS\Driver\Alma::class);
     }
 
     /**

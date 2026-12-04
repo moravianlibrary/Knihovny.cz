@@ -5,6 +5,7 @@ namespace KnihovnyCz\AjaxHandler;
 use KnihovnyCz\ILS\Logic\Holdings as HoldingsLogic;
 use Laminas\Mvc\Controller\Plugin\Params;
 use VuFind\AjaxHandler\AbstractBase;
+use VuFind\I18n\TranslatableString;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\I18n\Translator\TranslatorAwareTrait;
 use VuFind\ILS\Connection;
@@ -141,6 +142,12 @@ class GetHolding extends AbstractBase implements TranslatorAwareInterface
                         'HoldingLinkText'
                     );
                     $item['linkText'] = $linkText;
+                }
+                if (is_a($item['location'], TranslatableString::class)) {
+                    $item['location'] = $item['location']->getDisplayString();
+                }
+                if (is_a($item['status'], TranslatableString::class)) {
+                    $item['status'] = $item['status']->getDisplayString();
                 }
                 array_push($copy, $item);
             }

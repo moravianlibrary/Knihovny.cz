@@ -429,6 +429,9 @@ class MultiBackend extends \VuFind\ILS\Driver\MultiBackend
     {
         $baseDate = $this->dateConverter->parseDisplayDate($base);
         if ($baseDate == false) {
+            $baseDate = $this->dateConverter->parseDisplayDateAndTime($base);
+        }
+        if ($baseDate == false) {
             throw new DateException('Invalid date: ' . $base);
         }
         $targetDate = ($target == null) ? new \DateTime()
