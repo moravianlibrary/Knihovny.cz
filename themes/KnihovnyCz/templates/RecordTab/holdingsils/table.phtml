@@ -1,6 +1,7 @@
 <tr vocab="http://schema.org/" typeof="Offer"
   id="holding_item_<?=$this->escapeHtml($holding['item_id'] ?? $holding['copy_number'])?>"
   data-item-id="<?=$this->escapeHtml($holding['item_id'])?>"
+  data-holdings-id="<?=$this->escapeHtml($holding['holdings_id'])?>"
   data-copy-number="<?=$this->escapeHtml($holding['copy_number'])?>"
   data-volume="<?=$this->escapeHtml($holding['volume'])?>"
   data-year="<?=$this->escapeHtml($holding['year'])?>"

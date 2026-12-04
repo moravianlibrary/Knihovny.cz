@@ -84,9 +84,8 @@ class SolrLocal extends \KnihovnyCz\RecordDriver\SolrMarc
             }
         }
         $isCaslin = str_starts_with($this->getUniqueID(), 'caslin');
-        /* @phpstan-ignore-next-line */
-
         $isAleph = $this->isAleph();
+        $isAlma = $this->isAlma();
         foreach ($f996 as $line) {
             [
                 $itemId, $callnumber, $location, $callnumber_second,
@@ -98,6 +97,11 @@ class SolrLocal extends \KnihovnyCz\RecordDriver\SolrMarc
                 $catalog_link = 'https://' . $catalog_link;
             }
             $item_id = ($isAleph ? $agency_id : '') . $itemId . $sequenceNo;
+            $holdings_id = null;
+            if ($isAlma) {
+                $holdings_id = $item_id;
+                $item_id = null;
+            }
             if ($isCaslin) {
                 $location = $this->translateWithPrefix('Sigla::', $location);
             }
@@ -115,7 +119,8 @@ class SolrLocal extends \KnihovnyCz\RecordDriver\SolrMarc
                 'collection_desc',
                 'agency_id',
                 'copy_number',
-                'catalog_link'
+                'catalog_link',
+                'holdings_id'
             );
             $year = trim($year);
             $volume = trim($volume);

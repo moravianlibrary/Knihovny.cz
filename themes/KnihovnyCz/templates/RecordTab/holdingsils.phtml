@@ -73,7 +73,9 @@ $loadJs = <<<JS
               if (item?.availability_status_code == 15) {
                 showAvailabilityStatus15Info = true;
               }
-              if (item.item_id) {
+              if (item.holdings_id) {
+                elm = holds.find('tr[data-holdings-id="' + item.holdings_id + '"]');
+              } else if (item.item_id) {
                 elm = holds.find('tr[data-item-id="' + item.item_id + '"]');
               } else if (item.number) {
                 elm = holds.find('tr[data-copy-number="' + item.number.trim() + '"]');

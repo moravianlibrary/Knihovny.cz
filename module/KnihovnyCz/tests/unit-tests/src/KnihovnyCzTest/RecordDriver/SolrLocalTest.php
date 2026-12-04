@@ -40,6 +40,7 @@ class SolrLocalTest extends \PHPUnit\Framework\TestCase
                 'agency_id' => 'AAA001',
                 'copy_number' => '1',
                 'catalog_link' => '',
+                'holdings_id' => null,
             ], [
                 'item_id' => 'J-1/2020',
                 'callnumber' => '',
@@ -55,6 +56,7 @@ class SolrLocalTest extends \PHPUnit\Framework\TestCase
                 'agency_id' => '',
                 'copy_number' => '',
                 'catalog_link' => '',
+                'holdings_id' => null,
             ],
         ];
 

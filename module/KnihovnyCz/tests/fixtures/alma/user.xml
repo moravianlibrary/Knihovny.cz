@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<user>
+  <record_type desc="Personál">STAFF</record_type>
+  <primary_id>123456</primary_id>
+  <first_name>Jan</first_name>
+  <middle_name></middle_name>
+  <last_name>Novák</last_name>
+  <full_name>Jan Novák</full_name>
+  <created_by>System</created_by>
+  <created_date>2010-05-10Z</created_date>
+  <last_modified_by>API, Ex Libris</last_modified_by>
+  <last_modified_date>2026-10-22Z</last_modified_date>
+  <pin_number>0000</pin_number>
+  <user_title desc="Mx.">MX</user_title>
+  <job_category desc="Manažer EZ">EResourceLibrarian</job_category>
+  <job_description></job_description>
+  <gender desc=""></gender>
+  <user_group desc="sk. Z/ZU/ZV">04</user_group>
+  <campus_code desc="NTK">STK</campus_code>
+  <web_site_url></web_site_url>
+  <cataloger_level desc="[00] Record without level">00</cataloger_level>
+  <preferred_language desc="Čeština">cs</preferred_language>
+  <birth_date>1980-01-01Z</birth_date>
+  <expiry_date>2028-06-13Z</expiry_date>
+  <purge_date>2029-06-13Z</purge_date>
+  <account_type desc="Externí">EXTERNAL</account_type>
+  <external_id>SIS</external_id>
+  <password></password>
+  <force_password_change>false</force_password_change>
+  <status desc="Aktivní">ACTIVE</status>
+  <status_date>2026-05-18Z</status_date>
+  <last_patron_activity_date>2026-11-15Z</last_patron_activity_date>
+  <contact_info>
+    <addresses>
+      <address preferred="true" segment_type="External">
+        <line1>Ukázková 1</line1>
+        <line5>Ing. Jan Novák</line5>
+        <city>Praha 1</city>
+        <state_province></state_province>
+        <postal_code>11000</postal_code>
+        <country desc="Česká republika">CZE</country>
+        <address_note></address_note>
+        <address_types>
+          <address_type desc="Domů">home</address_type>
+        </address_types>
+      </address>
+    </addresses>
+    <emails>
+      <email preferred="true" segment_type="External">
+        <email_address>jan.novak@example.com</email_address>
+        <email_types>
+          <email_type desc="Osobní">personal</email_type>
+        </email_types>
+      </email>
+      <email preferred="false" segment_type="External">
+        <email_address>jan.novak@example.org</email_address>
+        <email_types>
+          <email_type desc="Alternativní adresa">alternative</email_type>
+        </email_types>
+      </email>
+    </emails>
+    <phones>
+      <phone preferred="true" preferred_sms="true" segment_type="External">
+        <phone_number>600000000</phone_number>
+        <phone_types>
+          <phone_type desc="Domů">home</phone_type>
+        </phone_types>
+      </phone>
+    </phones>
+  </contact_info>
+  <user_identifiers>
+    <user_identifier segment_type="External">
+      <id_type desc="Institution ID">03</id_type>
+      <value>jnovak00</value>
+      <status>ACTIVE</status>
+    </user_identifier>
+    <user_identifier segment_type="External">
+      <id_type desc="Institution ID">03</id_type>
+      <value>123456@techlib.cz</value>
+      <status>ACTIVE</status>
+    </user_identifier>
+    <user_identifier segment_type="External">
+      <id_type desc="RFID card serial number">02</id_type>
+      <value>0000000000000a</value>
+      <status>ACTIVE</status>
+    </user_identifier>
+  </user_identifiers>
+  <user_roles>
+    <user_role>
+      <status desc="Aktivní">ACTIVE</status>
+      <scope desc="National Library of Technology">420CARDS_NTK</scope>
+      <role_type desc="Library Level Analytics consumer">373</role_type>
+      <parameters/>
+    </user_role>
+    <user_role>
+      <status desc="Aktivní">ACTIVE</status>
+      <scope desc="National Library of Technology">420CARDS_NTK</scope>
+      <role_type desc="Purchasing Operator">54</role_type>
+      <parameters/>
+    </user_role>
+    <user_role>
+      <status desc="Aktivní">ACTIVE</status>
+      <scope desc="National Library of Technology">420CARDS_NTK</scope>
+      <role_type desc="Čtenář">200</role_type>
+      <parameters/>
+    </user_role>
+    <user_role>
+      <status desc="Aktivní">ACTIVE</status>
+      <scope desc="National Library of Technology">420CARDS_NTK</scope>
+      <role_type desc="Electronic Inventory Operator">209</role_type>
+      <parameters/>
+    </user_role>
+    <user_role>
+      <status desc="Aktivní">ACTIVE</status>
+      <scope desc="National Library of Technology">420CARDS_NTK</scope>
+      <role_type desc="User Manager">21</role_type>
+      <parameters>
+        <parameter>
+          <type>CantEditRestrictedUsers</type>
+          <value>false</value>
+        </parameter>
+      </parameters>
+    </user_role>
+    <user_role>
+      <status desc="Aktivní">ACTIVE</status>
+      <scope desc="Resource Sharing Library">RES_SHARE</scope>
+      <role_type desc="Library Level Analytics consumer">373</role_type>
+      <parameters/>
+    </user_role>
+    <user_role>
+      <status desc="Aktivní">ACTIVE</status>
+      <scope desc="National Library of Technology">420CARDS_NTK</scope>
+      <role_type desc="License Manager">41</role_type>
+      <parameters/>
+    </user_role>
+    <user_role>
+      <status desc="Aktivní">ACTIVE</status>
+      <scope desc="National Library of Technology">420CARDS_NTK</scope>
+      <role_type desc="Discovery - Admin">300</role_type>
+      <parameters/>
+    </user_role>
+    <user_role>
+      <status desc="Aktivní">ACTIVE</status>
+      <scope desc="National Library of Technology">420CARDS_NTK</scope>
+      <role_type desc="Receiving Operator">37</role_type>
+      <parameters>
+        <parameter>
+          <type>ServiceUnit</type>
+          <value desc="">RecvDept</value>
+        </parameter>
+      </parameters>
+    </user_role>
+    <user_role>
+      <status desc="Aktivní">ACTIVE</status>
+      <scope desc="Resource Sharing Library">RES_SHARE</scope>
+      <role_type desc="Resource Sharing Partners Manager">239</role_type>
+      <parameters/>
+    </user_role>
+  </user_roles>
+  <user_blocks/>
+  <user_notes>
+    <user_note segment_type="Internal">
+      <note_type desc="Obecné">POPUP</note_type>
+      <note_text>Název profilu: E-Resources Librarian Template, ID profilu: 10000000000001</note_text>
+      <user_viewable>false</user_viewable>
+      <popup_note>false</popup_note>
+      <created_by>NTK_000000@techlib</created_by>
+      <created_date>2026-08-14T15:09:11.525Z</created_date>
+    </user_note>
+  </user_notes>
+  <user_statistics>
+    <user_statistic segment_type="External">
+      <statistic_category>15</statistic_category>
+    </user_statistic>
+  </user_statistics>
+  <pref_first_name></pref_first_name>
+  <pref_middle_name></pref_middle_name>
+  <pref_last_name></pref_last_name>
+  <pref_name_suffix></pref_name_suffix>
+</user>

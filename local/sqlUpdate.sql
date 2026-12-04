@@ -694,3 +694,52 @@ UPDATE `system` SET `value` = '131' WHERE `key`='DB_VERSION';
 ALTER TABLE `user_list` ADD COLUMN `title_en` varchar(200) DEFAULT NULL AFTER `title`;
 
 UPDATE `system` SET `value` = '132' WHERE `key`='DB_VERSION';
+
+-- #1622:
+--
+-- Add configuration for Alma ILS
+--
+INSERT INTO inst_sources(library_name, source, driver) VALUES ('!alma', '!alma', 'alma');
+INSERT INTO inst_sources(library_name, source, driver) VALUES ('Národní technická knihovna (ntk)', 'ntk', 'alma');
+
+INSERT INTO `inst_sections` (`section_name`) VALUES ('Holdings');
+
+INSERT INTO `inst_keys` (`key_name`, `section_id`)
+VALUES ('apiBaseUrl', (SELECT id FROM `inst_sections` WHERE `section_name` = 'Catalog'));
+
+INSERT INTO `inst_keys` (`key_name`, `section_id`)
+VALUES ('apiKey', (SELECT id FROM `inst_sections` WHERE `section_name` = 'Catalog'));
+
+INSERT INTO `inst_keys` (`key_name`, `section_id`)
+VALUES ('loginMethod', (SELECT id FROM `inst_sections` WHERE `section_name` = 'Catalog'));
+
+INSERT INTO `inst_keys` (`key_name`, `section_id`)
+VALUES ('itemLimit', (SELECT id FROM `inst_sections` WHERE `section_name` = 'Holdings'));
+
+INSERT INTO `inst_keys` (`key_name`, `section_id`)
+VALUES ('languages', (SELECT id FROM `inst_sections` WHERE `section_name` = 'Catalog'));
+
+INSERT INTO `inst_configs` (`source_id`, `key_id`, `value`) VALUES
+((SELECT `id` FROM `inst_sources` WHERE `source` = '!alma'), (SELECT `id` FROM `inst_keys` WHERE `key_name` = 'apiBaseUrl'), 'https://api-eu.hosted.exlibrisgroup.com/almaws/v1'),
+((SELECT `id` FROM `inst_sources` WHERE `source` = '!alma'), (SELECT `id` FROM `inst_keys` WHERE `key_name` = 'apiKey'), '__API_KEY__'),
+((SELECT `id` FROM `inst_sources` WHERE `source` = '!alma'), (SELECT `id` FROM `inst_keys` WHERE `key_name` = 'http_timeout'), '30'),
+((SELECT `id` FROM `inst_sources` WHERE `source` = '!alma'), (SELECT `id` FROM `inst_keys` WHERE `key_name` = 'loginMethod'), 'email'),
+((SELECT `id` FROM `inst_sources` WHERE `source` = '!alma'), (SELECT `id` FROM `inst_keys` WHERE `key_name` = 'itemLimit'), '10'),
+((SELECT `id` FROM `inst_sources` WHERE `source` = '!alma'), (SELECT `id` FROM `inst_keys` WHERE `key_name` = 'HMACKeys'), 'id:item_id:holdings_id'),
+((SELECT `id` FROM `inst_sources` WHERE `source` = '!alma'), (SELECT `id` FROM `inst_keys` WHERE `key_name` = 'defaultRequiredDate'), '0:1:0'),
+((SELECT `id` FROM `inst_sources` WHERE `source` = '!alma'), (SELECT `id` FROM `inst_keys` WHERE `key_name` = 'extraHoldFields'), 'requiredByDate:pickUpLocation'),
+((SELECT `id` FROM `inst_sources` WHERE `source` = '!alma'), (SELECT `id` FROM `inst_keys` WHERE `key_name` = 'defaultPickUpLocation'), ''),
+((SELECT `id` FROM `inst_sources` WHERE `source` = '!alma'), (SELECT `id` FROM `inst_keys` WHERE `key_name` = 'updateFields'), 'pickUpLocation');
+
+INSERT INTO `inst_configs` (`source_id`, `key_id`, `array_key`, `value`) VALUES
+((SELECT `id` FROM `inst_sources` WHERE `source` = '!alma'), (SELECT `id` FROM `inst_keys` WHERE `key_name` = 'languages'),'0', 'cs'),
+((SELECT `id` FROM `inst_sources` WHERE `source` = '!alma'), (SELECT `id` FROM `inst_keys` WHERE `key_name` = 'languages'), '1', 'en');
+
+
+INSERT INTO `inst_configs` (`source_id`, `key_id`, `value`) VALUES
+((SELECT `id` FROM `inst_sources` WHERE `source` = 'ntk'), (SELECT `id` FROM `inst_keys` WHERE `key_name` = 'apiKey'), '__API_KEY__');
+
+
+UPDATE `system` SET `value` = '133' WHERE `key`='DB_VERSION';
+
+
