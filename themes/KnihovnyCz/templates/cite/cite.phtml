@@ -1,35 +1,60 @@
 <?php
-  $missingCitation = false;
+  $citations = $this->citations ?? [];
+  $records = $this->records ?? [];
+  $recordSource = $this->source ?? '';
+  $missingIds = [];
   $hasCitations = false;
+  foreach ($citations as $citation) {
+    if (empty($citation['content'])) {
+      $missingIds[] = $citation['id'];
+    } else {
+      $hasCitations = true;
+    }
+  }
 ?>
 <?=$this->flashmessages()?>
+
+<div id="citation-records" class="hidden" data-record-source="<?=$this->escapeHtmlAttr($recordSource)?>">
+  <?php foreach ($citations as $citation): ?>
+    <span data-record-id="<?=$this->escapeHtmlAttr($citation['id'])?>"></span>
+  <?php endforeach; ?>
+</div>
 
 <div id='citation-container'>
   <div id='citation-loader' class="hidden"><?=$this->icon('spinner', 'fa-fw') . $this->translate('loading_ellipsis')?></div>
 
   <div id='citation-placeholder'>
-    <?php foreach ($this->citations as $recordId => $citation): ?>
-      <?php
-        if (empty($citation)) {
-          $missingCitation = true;
-          $citation = '';
-        } else {
-          $hasCitations = true;
-        }
-      ?>
-      <div class='citation' data-record-id='<?=$this->escapeHtml($recordId);?>' data-record-source="<?=$this->source?>">
-        <?=$citation?>
-      </div>
+    <?php foreach ($citations as $citation): ?>
+      <?php if (!empty($citation['content'])): ?>
+        <div class='citation' data-record-id='<?=$this->escapeHtmlAttr($citation['id'])?>'>
+          <?=$citation['content']?>
+        </div>
+      <?php endif; ?>
     <?php endforeach; ?>
   </div>
 
 </div>
 
-<div id='missing-citations' class="<?='alert alert-warning' . (($missingCitation == false || !$hasCitations) ? ' hidden' : '')?>">
+<div id='missing-citations' class="<?='alert alert-warning' . ((empty($missingIds) || !$hasCitations) ? ' hidden' : '')?>">
   <?=$this->transEsc('Some citations are not available') ?>
+  <?php if (!empty($records)): ?>
+    <p><?=$this->transEsc('citations_missing_for_records')?></p>
+    <ul id="missing-citations-list">
+      <?php foreach ($citations as $citation): ?>
+        <?php $driver = $records[$citation['id']] ?? null; ?>
+        <li data-record-id="<?=$this->escapeHtmlAttr($citation['id'])?>"<?=in_array($citation['id'], $missingIds, true) ? '' : ' class="hidden"'?>>
+          <?php if ($driver && !($driver instanceof \VuFind\RecordDriver\Missing)): ?>
+            <a href="<?=$this->escapeHtmlAttr($this->recordLinker()->getUrl($driver))?>"><?=$this->escapeHtml($driver->getBreadcrumb())?></a>
+          <?php else: ?>
+            <?=$this->escapeHtml($citation['id'])?>
+          <?php endif; ?>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+  <?php endif; ?>
 </div>
 
-<div id='no-citations' class="<?='alert alert-warning' . (($hasCitations == true) ? ' hidden' : '')?>">
+<div id='no-citations' class="<?='alert alert-warning' . ($hasCitations ? ' hidden' : '')?>">
   <?=$this->transEsc('No citations available') ?>
 </div>
 
@@ -67,29 +92,28 @@
 
           function updateCitation(citations) {
             const citationPlaceholder = $('#citation-placeholder');
+            const missingList = $('#missing-citations-list');
             citationPlaceholder.html('');
+            missingList.children('li').addClass('hidden');
             let missingCitation = false;
             let hasCitations = false;
             $.each(citations, function onEachLink(index, citation) {
-              const citationEl = $('<div>', {
-                'class': 'citation',
-                'data-record-id': citation.id,
-                'data-record-source': citation.source,
-                'html': citation.content
-              });
               if (citation.content == false) {
                 missingCitation = true;
-              } else {
-                hasCitations = true;
+                missingList.children('li').filter(function matchRecord() {
+                  return String($(this).data('record-id')) === String(citation.id);
+                }).removeClass('hidden');
+                return;
               }
-              citationPlaceholder.append(citationEl);
+              hasCitations = true;
+              citationPlaceholder.append($('<div>', {
+                'class': 'citation',
+                'data-record-id': citation.id,
+                'html': citation.content
+              }));
             });
-            if (missingCitation && hasCitations) {
-              $('#missing-citations').removeClass('hidden');
-            }
-            if (!hasCitations) {
-              $('#no-citations').removeClass('hidden');
-            }
+            $('#missing-citations').toggleClass('hidden', !(missingCitation && hasCitations));
+            $('#no-citations').toggleClass('hidden', hasCitations);
             citationPlaceholder.removeClass('hidden');
             $('.citation').click(function selectCitation() {
                 selectText(this);
@@ -124,9 +148,9 @@
               $('#missing-citations').addClass('hidden');
               $('#no-citations').addClass('hidden');
               $('#citation-loader').removeClass('hidden');
-              const recordIds = $.map($('#citation-placeholder')
-                .children('.citation'), function getRecordId(it) {return $(it).data('record-id')});
-              const recordSource = $('#citation-placeholder').children('.citation').first().data('record-source');
+              const recordIds = $.map($('#citation-records')
+                .children('[data-record-id]'), function getRecordId(it) {return String($(it).data('record-id'))});
+              const recordSource = $('#citation-records').data('record-source');
               getCitation(recordIds,  style, recordSource);
             });
           });

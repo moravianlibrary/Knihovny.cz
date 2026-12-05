@@ -48,24 +48,13 @@ class GetCitations extends \VuFind\AjaxHandler\AbstractBase
         $this->disableSessionWrites();  // avoid session write timing bug
         $ids = $params->fromPost('recordIds');
         $citeStyle = $params->fromPost('citationStyle');
-        $source = $params->fromPost('recordSource');
+        $source = $params->fromPost('recordSource') ?: 'Solr';
 
-        $citations = [];
-        foreach ($ids as $id) {
-            try {
-                $citations[] = [
-                    'id' => $id,
-                    'source' => $source,
-                    'content' => $this->citacePro->getCitation($id, $citeStyle, $source),
-                ];
-            } catch (\Exception $ex) {
-                $citations[] = [
-                    'id' => $id,
-                    'source' => null,
-                    'content' => false,
-                ];
-            }
-        }
+        $citations = $this->citacePro->getCitations(
+            is_array($ids) ? $ids : [],
+            $citeStyle,
+            $source
+        );
         return $this->formatResponse($citations);
     }
 }
