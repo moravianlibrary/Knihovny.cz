@@ -56,18 +56,15 @@ class CartController extends \VuFind\Controller\CartController
         $view = $this->createViewModel();
         $view->citationStyles = $citacePro->getCitationStyles();
         $view->currentStyle = $citacePro->getDefaultCitationStyle();
-        $citations = [];
-        $ids = null === $this->params()->fromPost('selectAll')
-            ? $this->params()->fromPost('ids', [])
-            : $this->params()->fromPost('idsAll', []);
-        foreach ($ids as $id) {
-            try {
-                $citations[$id] = $citacePro->getCitation($id);
-            } catch (\Exception $ex) {
-                $citations[$id] = false;
+        $ids = array_values(array_map('strval', $ids));
+        $view->citations = $citacePro->getCitations($ids);
+        $records = [];
+        foreach ($this->getRecordLoader()->loadBatch($ids, true) as $i => $record) {
+            if (isset($ids[$i])) {
+                $records[$ids[$i]] = $record;
             }
         }
-        $view->citations = $citations;
+        $view->records = $records;
         $view->setTemplate('cart/cite');
         return $view;
     }

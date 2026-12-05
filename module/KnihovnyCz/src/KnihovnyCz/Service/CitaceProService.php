@@ -17,9 +17,21 @@ use VuFind\RecordDriver\AbstractBase;
  * @license  https://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://knihovny.cz Main Page
  */
-class CitaceProService implements \VuFindHttp\HttpServiceAwareInterface
+class CitaceProService implements
+    \VuFindHttp\HttpServiceAwareInterface,
+    \VuFind\I18n\Translator\TranslatorAwareInterface
 {
     use \VuFindHttp\HttpServiceAwareTrait;
+    use \VuFind\I18n\Translator\TranslatorAwareTrait;
+
+    /**
+     * HTML Purifier instance for purifying HTML output from CitacePro
+     *
+     * @var \HtmlPurifier|null
+     */
+    protected ?\HtmlPurifier $htmlPurifier = null;
+
+    protected const HTML_ALLOWED = 'p,b,i,strong,em,ul,ol,li,a[href],br';
 
     /**
      * CitaceProService constructor.
@@ -77,15 +89,50 @@ class CitaceProService implements \VuFindHttp\HttpServiceAwareInterface
             throw new \Exception('Citation not found');
         }
         $citation = $item->c14n();
-
-        $purifierConfig = \HTMLPurifier_Config::createDefault();
-        $purifierConfig->set('Cache.DefinitionImpl', null);
-        $htmlAllowed = $plainText ? '' : 'p,b,i,strong,em,ul,ol,li,a[href],br';
-        $purifierConfig->set('HTML.Allowed', $htmlAllowed);
-        $purifier = new \HTMLPurifier($purifierConfig);
-
-        $purifiedCitation = $purifier->purify($citation);
+        $purifiedCitation = $this->purifyCitation($citation, $plainText);
         return  $plainText ? html_entity_decode($purifiedCitation) : $purifiedCitation;
+    }
+
+    /**
+     * Get citations for more records, sorted alphabetically by citation text. Current locale from translator is used
+     * for text comparison. Records without citation are placed at the end in with content set to false.
+     *
+     * @param array       $ids    Record identifiers (optionally prefixed with "Source|")
+     * @param string|null $style  Citation style
+     * @param string|null $source Record source
+     *
+     * @return array<int, array{id: string, source: ?string, content: string|false}>
+     */
+    public function getCitations(array $ids, ?string $style = null, ?string $source = 'Solr'): array
+    {
+        $found = [];
+        $missing = [];
+        foreach ($ids as $id) {
+            $id = (string)$id;
+            try {
+                $found[] = [
+                    'id' => $id,
+                    'source' => $source,
+                    'content' => $this->getCitation($id, $style, $source),
+                ];
+            } catch (\Exception $ex) {
+                $missing[] = [
+                    'id' => $id,
+                    'source' => null,
+                    'content' => false,
+                ];
+            }
+        }
+        $collator = new \Collator($this->translator->getLocale());
+        $sortKey = fn ($item) => $this->purifyCitation($item, true);
+        usort(
+            $found,
+            fn (array $a, array $b): int => (int)$collator->compare(
+                $sortKey($a['content']),
+                $sortKey($b['content'])
+            )
+        );
+        return array_merge($found, $missing);
     }
 
     /**
@@ -173,5 +220,48 @@ class CitaceProService implements \VuFindHttp\HttpServiceAwareInterface
             return $this->recordLoader->load($recordId, $source);
         }
         return null;
+    }
+
+    /**
+     * Get HTML purifier
+     *
+     * @return \HTMLPurifier
+     */
+    protected function getHtmlPurifier(): \HTMLPurifier
+    {
+        if ($this->htmlPurifier === null) {
+            $purifierConfig = $this->getHtmlPurifierConfig();
+            $this->htmlPurifier = new \HTMLPurifier($purifierConfig);
+        }
+        return $this->htmlPurifier;
+    }
+
+    /**
+     * Get HTML purifier config
+     *
+     * @param bool $plainText Whether to return plain text (true) or HTML (false)
+     *
+     * @return \HTMLPurifier_Config
+     */
+    protected function getHtmlPurifierConfig(bool $plainText = false): \HTMLPurifier_Config
+    {
+        $purifierConfig = \HTMLPurifier_Config::createDefault();
+        $purifierConfig->set('Cache.DefinitionImpl', null);
+        $purifierConfig->set('HTML.Allowed', $plainText ? '' : self::HTML_ALLOWED);
+        return $purifierConfig;
+    }
+
+    /**
+     * Purify citation
+     *
+     * @param string $citation  Citation to purify
+     * @param bool   $plainText Whether to return plain text (true) or HTML (false)
+     *
+     * @return string
+     */
+    protected function purifyCitation(string $citation, bool $plainText = false): string
+    {
+        $purifier = $this->getHtmlPurifier();
+        return $purifier->purify($citation, $this->getHtmlPurifierConfig($plainText));
     }
 }

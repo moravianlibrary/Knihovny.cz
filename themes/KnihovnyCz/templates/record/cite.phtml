@@ -22,7 +22,13 @@
         'cite/cite.phtml',
         [
           'citationStyles' => $citationStyles,
-          'citations' => [ $this->driver->getUniqueID() => $citation ],
+          'citations' => [
+            [
+              'id' => $this->driver->getUniqueID(),
+              'source' => $this->driver->getSourceIdentifier(),
+              'content' => $citation ?: false,
+            ],
+          ],
           'source' => $this->driver->getSourceIdentifier(),
           'citationLink' => $this->driver->getCitationLink(),
           'currentStyle' => $currentStyle,
